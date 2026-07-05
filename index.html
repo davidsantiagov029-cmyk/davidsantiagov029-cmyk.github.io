@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Yamaha</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="header-flex">
+    <div class="logo">
+      <img src="./public/IMAGENES/yamaha.png" alt="BeatBazaar Logo">
+      <div class="logo-text">
+        <h1>YAMAHA</h1>
+        <div class="nombres">
+        <p>Cristian Polania</p>
+        <p>Johana Vargas</p>
+        <p>Miguel Guerra</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="sobre nosotros.html">Sobre Nosotros</a>
+  <a href="multimedia.html">Multimedia</a>
+</nav>
+
+<main>
+<h2>YAMAHA</h2>
+  <p>Las empresas automotrices enfrentan el desafío de optimizar la información para clientes internos y externos, manteniendo su competitividad en el tiempo. Yamaha, líder en motocicletas, requiere una gestión dinámica que sincronice la captación de clientes con la administración de concesionarios. Sin embargo, la falta de claridad en la información y el uso de canales tradicionales generan dificultades en el seguimiento de prospectos y el control de inventarios.
+
+Este proyecto propone el diseño de una página web que integre apoyo administrativo y comercial, facilitando la visualización y compra de productos, además de automatizar el flujo de datos para el personal interno.
+<br><br>A continuación,presentamos los objetivos del proyecto:</p>
+
+ <section class="sobre-nosotros">
+  <div class="accordion-container">
+    <!-- Quiénes somos -->
+    <div class="accordion">
+      <button class="accordion-btn">Objetivo General</button>
+      <div class="accordion-content">
+       <p>El objetivo del aplicativo web se centra en transformar la experiencia digital del cliente y así mismo facilitar al área administrativa con herramientas analíticas en tiempo real para un análisis y toma de decisiones más ágil y eficiente.Brindar un soporte web 24/7 en donde cada uno de nuestros clientes pueda asesorar sobre su producto final y dudas sobre la marca.
+llevar a cabo una buena gestión ambiental, laboral y financiera.</p>
+      </div>
+    </div>
+
+    <!-- Misión -->
+    <div class="accordion">
+      <button class="accordion-btn">Objetivos Específicos</button>
+      <div class="accordion-content">
+        <p> Administrar eficientemente la mercancía de la empresa, controlando detalladamente las entradas y salidas, así como los procesos de almacenaje y distribución. 
+          <br>
+Clasificar cada producto según su estado, edición y procedencia, garantizando su correcta conservación y asegurando su calidad en el momento de la entrega.
+<br>
+ Implementar sistemas de gestión que permitan mantener orden en cada compra que hagan los usuarios.
+ <br>
+ Establecer y consolidar nuestra posición como la mejor empresa digital especializada en la venta del mercado automotriz, a través de una plataforma moderna, intuitiva y accesible que permita una experiencia de compra fluida y segura.
+         </p>
+      </div>
+    </div>
+  </div>
+ </section>
+</main>
+<footer>
+  Corporación Unificada Nacional de Educación Superior(CUN)<br>
+  Leidy Johana Vargas Pedroza<br>
+  Cristian Daniel Polania Álvarez<br>
+  Miguel Angel Guerra Cárdenas<br>
+  Ficha:53380<br><br>
+  <div class="social-icons">
+    <a href="https://www.instagram.com/yamahacolombia/"><img src="./public/IMAGENES/instagram.png" alt="Instagram"></a>
+    <a href="https://www.facebook.com/profile.php?id=61578560890909"><img src="./public/IMAGENES/facebook.png" alt="Facebook"></a>
+    <a href="https://x.com/yamahacolombia"><img src="./public/IMAGENES/equis.png" alt="X (Twitter)"></a>
+  </div>
+
+</footer>
+ <style>
+  /* --- Acordeón interactivo --- */
+  .accordion-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .accordion {
+    background-color: #1f1f1f; /* coincide con main */
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+    transition: transform 0.3s;
+  }
+
+  .accordion-btn {
+    background: #111; /* acorde con el estilo de nav */
+    color: #ff1a1a; /* neon rojo */
+    cursor: pointer;
+    padding: 18px 24px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .accordion-btn:hover {
+    background: #222;
+    transform: scale(1.02);
+  }
+
+  .accordion-content {
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 24px;
+    transition: max-height 0.5s ease, padding 0.3s ease;
+  }
+
+  .accordion-content p {
+    margin: 15px 0;
+    line-height: 1.7;
+  }
+
+  .accordion.active .accordion-content {
+    max-height: 500px; /* ajusta según contenido */
+    padding: 15px 24px;
+  }
+ </style>
+ <script>
+ // === Acordeones: solo uno abierto a la vez ===
+ document.querySelectorAll(".accordion-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    // Cierra todos los acordeones
+    document.querySelectorAll(".accordion").forEach(ac => ac.classList.remove("active"));
+
+    // Abre solo el que se clicó
+    btn.parentElement.classList.add("active");
+  });
+ });
+ </script>
+</body>

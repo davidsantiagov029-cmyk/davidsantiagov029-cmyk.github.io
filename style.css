@@ -1,0 +1,409 @@
+
+
+/* ============ Variables & Reset ============ */
+:root{
+  --bg: #121212;
+  --bg-2: #171717;
+  --panel: #1a1a1a;
+  --panel-2: #1c1c1c;
+  --text: #e8e8e8;
+  --muted: #b9b9b9;
+  --border: #2b2b2b;
+  --accent: #c53030;     
+  --accent-2: #f87171;  
+  --link: #ffffff;
+  --shadow: 0 8px 24px rgba(0,0,0,0.45);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+  --speed: .25s;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ height:100%; }
+/* ================== Fondo ================== */
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial, sans-serif;
+
+  line-height: 1.6;
+  background-image: url('./public/IMAGENES/lefondo.jpeg'); 
+  background-size: cover;       
+  background-repeat: no-repeat; 
+  background-position: center;  
+  background-attachment: fixed; 
+  color: #fff;    
+}
+
+.vinilo-deco {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  background-image: url('../IMAGENES/disco.png');
+  background-size: cover;
+  animation: girar 6s linear infinite;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+/* Scrollbar sutil oscuro */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:#0f0f0f; }
+::-webkit-scrollbar-thumb{ background:#2a2a2a; border-radius:20px; }
+::-webkit-scrollbar-thumb:hover{ background:#3a3a3a; }
+
+/* Utilidades */
+.container{ max-width:1200px; margin:0 auto; padding:0 24px; }
+.hidden{ display:none !important; }
+
+/* ============ Header (usa tu .header-flex, .logo, .logo-text, .user-panel) ============ */
+header {
+  width: 100%;
+  background: #000000;
+  border-bottom: 2px solid #c60505;
+  position: relative;
+  z-index: 50;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 500px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ================= Logo imagen con hover ================= */
+.logo img {
+  height: 64px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(255,26,26,0.8));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Hover: agrandar y resplandor */
+.logo:hover img {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(255,26,26,1))
+          drop-shadow(0 0 24px rgba(255,26,26,0.8))
+          drop-shadow(0 0 48px rgba(255,26,26,0.6));
+}
+
+/* Contenedor del texto y nombres en fila */
+.logo-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px; /* espacio entre YAMAHA y los nombres */
+}
+
+.logo-text h1 {
+  font-family: 'Orbitron', 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: .5px;
+  font-size: 1.9rem;
+  color: #ff1a1a; /* Rojo intenso */
+  text-shadow: 
+    0 0 6px rgba(255, 26, 26, 0.8),
+    0 0 12px rgba(255, 26, 26, 0.7),
+    0 0 24px rgba(255, 26, 26, 0.6),
+    0 0 48px rgba(255, 26, 26, 0.4);
+  animation: flicker 1.5s infinite;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Animación de titileo */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(255,26,26,0.8),
+      0 0 12px rgba(255,26,26,0.7),
+      0 0 24px rgba(255,26,26,0.6),
+      0 0 48px rgba(255,26,26,0.4);
+  }
+  20%, 22%, 24%, 55% {
+    opacity: 0.4;
+    text-shadow: none;
+  }
+}
+
+/* Hover: agrandar y potenciar resplandor */
+.logo-text h1:hover {
+  transform: scale(1.1);
+  text-shadow:
+    0 0 10px rgba(255,26,26,1),
+    0 0 20px rgba(255,26,26,0.9),
+    0 0 40px rgba(255,26,26,0.8),
+    0 0 80px rgba(255,26,26,0.7);
+}
+
+.logo-text h2 {
+  font-size: .95rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Nombres alineados a la derecha */
+.nombres {
+  display: flex;
+  flex-direction: row;   /* en fila */
+  gap: 20px;             /* espacio entre nombres */
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Panel usuario (tu .user-panel) */
+.user-panel {
+  position: absolute;
+  top: 15px;     /* separación desde arriba */
+  right: 15px;   /* separación desde la derecha */
+  display: flex;
+  align-items: center;
+  gap: 8px;      /* espacio entre icono/texto */
+}
+
+.user-panel a{
+  margin-left:10px;
+  color: var(--accent-2);
+  text-decoration:none;
+  font-weight:700;
+  transition: color var(--speed) ease;
+}
+.user-panel a:hover{ color: var(--accent); }
+
+/* ============ Navegación (usa tu <nav> y <a>) ============ */
+nav{
+  background: #210000;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display:flex;
+  justify-content:center;
+  gap: 18px;
+  padding: 10px 10px;
+  border-bottom: 1px solid #000000;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+nav a{
+  color: var(--link);
+  text-decoration: none;
+  padding: 0px 15px;
+  background: #df0000;
+  border-radius: 999px;
+  letter-spacing:.2px;
+  transition: transform var(--speed) ease, background var(--speed) ease, box-shadow var(--speed) ease;
+  box-shadow: 0 6px 20px rgba(197,48,48,0.25);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+nav a:hover{
+  background: #a32222;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(197,48,48,0.35);
+}
+
+/* ============ Main (usa tu <main>) ============ */
+main{
+  max-width: 1200px;
+  margin: 42px auto;
+  padding: 34px 26px;
+  background: #210000;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid #c60505;
+}
+main h1, main h2{
+  text-align: center;
+  color: #dc0000;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing:.3px;
+}
+main p{
+  color:#d7d7d7;
+  margin-bottom: 18px;
+}
+
+/* Tipografía de párrafos más cómoda en desktop */
+@media (min-width: 800px){
+  main p{ font-size:1.02rem; }
+}
+
+.team-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+.team-member {
+  background: #111;
+  border: 2px solid #c60505;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  width: 250px;
+  box-shadow: 0 0 12px rgba(255,26,26,0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+.team-member:hover {
+  transform: scale(1.08); /* agranda más */
+  box-shadow: 0 0 20px rgba(255,26,26,0.9); /* más brillo */
+}
+
+.team-member:nth-child(1) { animation-delay: 0.3s; }
+.team-member:nth-child(2) { animation-delay: 0.6s; }
+.team-member:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.quote {
+  text-align: center;
+  font-style: italic;
+  color: #ff1a1a;
+  margin: 30px 0;
+  font-size: 1.2rem;
+  text-shadow: 0 0 8px rgba(255,26,26,0.6);
+}
+
+
+
+.team-member img {
+  width: 150px;          /* tamaño fijo */
+  height: 150px;         /* igual al ancho */
+  border-radius: 50%;    /* círculo perfecto */
+  object-fit: cover;     /* recorta la imagen sin deformarla */
+  margin-bottom: 15px;
+  border: 2px solid #ff1a1a;
+  box-shadow: 0 0 10px rgba(255,26,26,0.6);
+}
+
+.team-member h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: #ff1a1a;
+  margin-bottom: 10px;
+}
+
+.team-member p {
+  font-family: 'Poppins', sans-serif;
+  color: #ddd;
+  font-size: 0.9rem;
+}
+
+/* ============ Footer (usa tu footer y .admin) ============ */
+footer{
+  background:#000000;
+  color:#b7b7b7;
+  text-align:center;
+  padding: 26px 16px;
+  margin-top: 44px;
+  border-top: 1px solid var(--border);
+}
+footer .admin{
+  display:flex; align-items:center; justify-content:center;
+  gap: 12px; margin-bottom: 8px;
+}
+.admin img{ height: 72px; width:auto; display:block; }
+.social-icons img{
+  width: 30px; height:30px; object-fit: contain;
+  margin: 0 8px; transition: transform var(--speed) ease, filter var(--speed) ease;
+  filter: grayscale(.1) brightness(1.1);
+}
+.social-icons img:hover{ transform: translateY(-2px) scale(1.08); filter: none; }
+
+.multimedia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.multimedia-block {
+  background: #111;
+  border: 2px solid #c60505;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 12px rgba(255,26,26,0.6);
+  text-align: center;
+}
+
+
+.multimedia-block h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: #ff1a1a;
+  margin-bottom: 15px;
+}
+
+.multimedia-block p {
+  font-family: 'Poppins', sans-serif;
+  color: #ddd;
+  margin-bottom: 15px;
+}
+
+.multimedia-block iframe,
+.multimedia-block video {
+  width: 100%;
+  max-width: 800px;
+  border-radius: 8px;
+  margin: 0 auto;
+  display: block;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #c60505;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #ff1a1a;
+}
+
+
+
+/* ============ Responsive tweaks ============ */
+@media (max-width: 960px){
+  .header-flex{ padding:14px 18px; }
+  .logo img{ height:56px; }
+  nav{ gap: 10px; padding: 10px 8px; flex-wrap: wrap; }
+  nav a{ padding: 9px 14px; font-size:.95rem; }
+  main{ margin: 28px auto; padding: 26px 20px; }
+  .slide img{ height: 300px; }
+}
+@media (max-width: 600px){
+  .user-panel{ font-size:.85rem; padding:7px 10px; }
+  .logo-text h1{ font-size:1.6rem; }
+  .logo-text h2{ font-size:.85rem; }
+  .slide img{ height: 240px; }
+  .prev, .next{ padding:8px 12px; }
+  .carrito-container{ width: 92vw; right: 4vw; }
+  .carrito-toggle{ left: 4vw; }
+
+}
